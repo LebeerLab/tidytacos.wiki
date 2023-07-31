@@ -9,6 +9,7 @@ A tidytacos object should obey the following rules:
     * A tibble named "taxa", with a column "taxon_id" containing unique values; all taxon ids should occur in the count table
     * A tibble named "counts", with a column "taxon_id" and a column "sample_id"; all taxon ids should occur in the taxon table and all sample ids should occur in the sample table
 * A tidytacos object should contain a "class" attribute with at least "tidytacos" as item. 
+* The count table should not contain counts of zero. 
 
 A typical tidytacos function takes a tidytacos object as first argument and returns a tidytacos object. This makes it easy to construct "pipe chains" with tidytacos functions. Many tidytacos functions calculate an extra variable that is a property of the samples or taxa of the tidytacos object. These functions should be named "add_<variable>", where <variable> refers to the variable being created. 
 
