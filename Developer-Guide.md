@@ -1,5 +1,4 @@
-# Developer guide 
-
+# Package Guidelines
 This page contains some guidelines for people that want to develop new tidytacos functions or extend existing functions. 
 
 A tidytacos object should obey the following rules: 
