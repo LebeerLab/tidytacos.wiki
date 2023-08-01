@@ -17,4 +17,4 @@ When a tidytacos function needs some other information that can easily be calcul
 
 Some naming conventions: 
 
-* Tidytacos functions that return a plot should be named "tacoplot_<plotname>" where <plotname> is the name of the specific plot. For example: taxoplot_stack returns a stacked bar plot of the most abundant taxa. 
+* Tidytacos functions that return a plot should be named "tacoplot_<plotname>" where <plotname> is the name of the specific plot. For example: tacoplot_stack returns a stacked bar plot of the most abundant taxa. 
