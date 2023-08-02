@@ -14,4 +14,4 @@ Some helpful tutorials on common workflows can be found in the navigation bar on
 
 ## Contributing
 
-For developers, [there is a page with some guidelines](developer_guide) on how to create or extend tidytacos functions. 
+For developers, [there is a page with some guidelines](../Developer-Guide) on how to create or extend tidytacos functions. 
