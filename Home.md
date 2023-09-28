@@ -10,7 +10,7 @@ The latest version can be downloaded and installed from Github [by following ins
 
 ## Getting Started
 
-Some helpful tutorials on common workflows can be found in the navigation bar on the right. The [quickstart guide](wiki/Tidytacos-Quick-Start-guide) is a good place to learn to know the package!
+Some helpful tutorials on common workflows can be found in the navigation bar on the right. The [quickstart guide](../Tutorials#tidytacos-quick-start-guide) is a good place to learn to know the package!
 
 ## Contributing
 
