@@ -251,6 +251,7 @@ codifab_plot(urt_sg, NF_vs_N)
 ```
 
 [[/images/Tidytacos-quick-start_files/figure-gfm/unnamed-chunk-10-1.png]]
+
 The `add_codifab` function will add a table called taxon_pairs to the
 tidytacos object, with for each pair of a taxon and a reference taxon,
 the differential abundance of the taxon between the two conditions (with
