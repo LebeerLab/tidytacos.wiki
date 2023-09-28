@@ -265,6 +265,8 @@ typical for the nose.
 Of note, there are many differential abundance analysis methods out
 there and none of them are perfect. Interpret your results with care.
 
+***
+
 Stacked bar plots
 ================
 2023-09-28
