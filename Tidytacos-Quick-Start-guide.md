@@ -115,7 +115,7 @@ urt %>%
   tacoplot_stack()
 ```
 
-![](Tidytacos-quick-start_files/figure-gfm/unnamed-chunk-5-1.png)<!-- -->
+[[/images/Tidytacos-quick-start_files/figure-gfm/unnamed-chunk-5-1.png]]
 
 The `filter_samples` function does what it says: filtering samples. It
 will also delete taxa from the taxa table that have zero total reads in
@@ -136,14 +136,14 @@ tacoplot_stack(urt_s)+
   geom_point(aes(y=-0.02,color=location))
 ```
 
-![](Tidytacos-quick-start_files/figure-gfm/unnamed-chunk-6-1.png)<!-- -->
+[[/images/Tidytacos-quick-start_files/figure-gfm/unnamed-chunk-6-1.png]]
 
 ``` r
 tacoplot_stack(urt_s, x = location) +
   facet_wrap(~ participant, nrow = 10)
 ```
 
-![](Tidytacos-quick-start_files/figure-gfm/unnamed-chunk-6-2.png)<!-- -->
+[[/images/Tidytacos-quick-start_files/figure-gfm/unnamed-chunk-6-2.png]]
 
 First, we make sure to include only swab samples. We can then visualize
 the data in stacked bar plots. The tacoplot functions are in fact ggplot
@@ -165,7 +165,7 @@ ggplot(urtrar$samples,aes(x=location,y=observed, fill=location))+
   geom_jitter(height=NULL)
 ```
 
-![](Tidytacos-quick-start_files/figure-gfm/unnamed-chunk-7-1.png)<!-- -->
+[[/images/Tidytacos-quick-start_files/figure-gfm/unnamed-chunk-7-1.png]]
 
 The `add_total_count` function will add total sample read numbers to the
 sample table.
@@ -191,7 +191,7 @@ urt_sg<-urt%>%
 
 tacoplot_ord_ly(urt_sg,location, samplenames = sample)
 ```
-
+[[/images/Tidytacos-quick-start_files/ord_plot_ly.svg]]
 
 The `aggregate_taxa` function merges all rows of the taxa table together
 at a specified taxonomic level, in this case the genus level. As for all
@@ -250,7 +250,7 @@ urt_sg$taxon_pairs <- filter(urt_sg$taxon_pairs, wilcox_p<0.05)
 codifab_plot(urt_sg, NF_vs_N)
 ```
 
-![](Tidytacos-quick-start_files/figure-gfm/unnamed-chunk-10-1.png)<!-- -->
+[[/images/Tidytacos-quick-start_files/figure-gfm/unnamed-chunk-10-1.png]]
 The `add_codifab` function will add a table called taxon_pairs to the
 tidytacos object, with for each pair of a taxon and a reference taxon,
 the differential abundance of the taxon between the two conditions (with
