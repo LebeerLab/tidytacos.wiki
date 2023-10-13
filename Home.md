@@ -10,8 +10,8 @@ The latest version can be downloaded and installed from Github [by following ins
 
 ## Getting Started
 
-Some helpful tutorials on common workflows can be found in the navigation bar on the right. The [quickstart guide](../Tutorials#tidytacos-quick-start-guide) is a good place to learn to know the package!
+Some helpful tutorials on common workflows can be found in the navigation bar on the right. The [quickstart guide](wiki/Tutorials#tidytacos-quick-start-guide) is a good place to learn to know the package!
 
 ## Contributing
 
-For developers, [there is a page with some guidelines](../Developer-Guide) on how to create or extend tidytacos functions. 
+For developers, [there is a page with some guidelines](wiki/Developer-Guide) on how to create or extend tidytacos functions. 
