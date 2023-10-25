@@ -1,8 +1,8 @@
 Tidytacos quick start guide
 ================
-2023-09-28
+2023-10-24
 
-This vignette explains how to perform some common microbial sequencing
+This guide explains how to perform some common microbial sequencing
 count data analysis tasks using tidytacos. We will illustrate those
 using a dataset with human microbiome samples from the upper respiratory
 tract (URT), taken from [this
@@ -11,7 +11,7 @@ by De Boeck et al. It contains nose as well as nasopharynx samples. Most
 samples were taken using a swab method, but a minority was taking with
 the aspirate method.
 
-### Philosophy of the package
+## Philosophy of the package
 
 A tidytacos object is simply a list of three tables:
 
@@ -23,8 +23,8 @@ A tidytacos object is simply a list of three tables:
 - **taxa**: This table contains the taxonomy and other metadata for the
   taxa. Each row represents a taxon.
 
-The package is called tidytacos because each of the tables is tidy: each
-row represents an observation and each column a variable (more on data
+The package is called tidytacos because each of the tables is tidy: every
+row represents an observation and every column a variable (more on data
 tidying can be found at
 <https://r4ds.hadley.nz/data-tidy.html#sec-tidy-data>). For this quick
 start guide, we assume you are familiar with the tidyverse (especially
@@ -43,11 +43,11 @@ The main differences with the popular phyloseq package are:
   difficult to access the data directly and do simple stuff with it.
   Also, the otu_table and tax_table classes are based on the matrix
   type, while the sample_data class is based on the dataframe type. This
-  also makes data manipulation sometimes unstraightforward.
+  also makes data manipulation sometimes un-straightforward.
 - In a phyloseq otu table, sometimes the rows are the taxa and sometimes
   the columns. This can easily lead to errors.
 
-### Setting up
+## Setting up
 
 In case you haven’t installed tidytacos yet, it can be installed using
 devtools:
@@ -57,7 +57,7 @@ install.packages("devtools")
 devtools::install_github("LebeerLab/tidytacos")
 ```
 
-We need only two packages: tidytacos (of course) and the tidyverse set
+For this guide, we only need to load two packages: tidytacos (of course) and the tidyverse set
 of packages.
 
 ``` r
@@ -93,7 +93,7 @@ glimpse(urt$samples)
     ## $ sample_id   <chr> "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10…
     ## $ sample      <chr> "CON100-NF-S", "CON100-N-S", "CON10-NF-A", "CON10-NF-S", "…
 
-We then have a quick look at the total amount of samples, ASVs, and
+We then have a quick look at the total number of samples, ASVs, and
 reads in the tidytacos object:
 
 ``` r
@@ -103,7 +103,7 @@ tacosum(urt)
     ## n_samples    n_taxa   n_reads 
     ##       217      1957   3873478
 
-### Making a stacked barplot of a subset of samples
+## Making a stacked barplot of a subset of samples
 
 We can very easily create a plot to explore a subset of our samples
 (e.g., only nose samples taken with the swab method) in the following
@@ -122,16 +122,14 @@ will also delete taxa from the taxa table that have zero total reads in
 the remaining samples. The `tacoplot_stack` function returns a nice
 stacked bar plot visualization of the most abundant taxa in our samples.
 
-### Subsetting dataset
+## Subsetting dataset
 
 Our next question for this dataset is to what extent nose and
 nasopharynx are linked from a microbiological point of view. To get an
 idea we can first visualize this:
 
 ``` r
-urt_s <- urt%>%
-  filter_samples(method == "S")
-
+urt_s <- urt %>% filter_samples(method == "S")
 tacoplot_stack(urt_s)+
   geom_point(aes(y=-0.02,color=location))
 ```
@@ -146,23 +144,29 @@ tacoplot_stack(urt_s, x = location) +
 [[/images/Tidytacos-quick-start_files/figure-gfm/unnamed-chunk-6-2.png]]
 
 First, we make sure to include only swab samples. We can then visualize
-the data in stacked bar plots. The tacoplot functions are in fact ggplot
-functions and therefore geoms and other ggplot features can be used.
+the data in stacked bar plots. The tacoplot functions consist of ggplot 
+function calls and therefore geoms and other ggplot features can be added.
 
-### Alpha diversity
+## Alpha diversity
+
+To explore alpha diversity, let's create a rarefied version of the dataset:
+
+``` r
+urt_rar <- urt %>%
+  add_total_count() %>%
+  filter_samples(total_count >= 2000) %>%
+  rarefy(2000) %>%
+  add_alpha()
+```
 
 We can visualize alpha diversities of nose versus the nasopoharynx:
 
 ``` r
-urtrar <- urt%>%
-  add_total_count()%>%
-  filter_samples(total_counts>=2000)%>%
-  rarefy(2000)%>%
-  add_alphas()
-
-ggplot(urtrar$samples,aes(x=location,y=observed, fill=location))+
+urt_rar %>%
+  samples() %>%
+  ggplot(aes(x = location, y = observed, fill = location)) +
   geom_boxplot(outlier.shape = NA)+
-  geom_jitter(height=NULL)
+  geom_jitter(height = NULL)
 ```
 
 [[/images/Tidytacos-quick-start_files/figure-gfm/unnamed-chunk-7-1.png]]
@@ -175,21 +179,21 @@ only works if the read count of each sample equals or exceeds n. For
 determining ASV richness, we chose to rarefy first, but this may depend
 on your data.
 
-The `add_alphas` function can be used to add several metrics of alpha
+The `add_alpha` function can be used to add several metrics of alpha
 diversity to the sample table.
 
-### Principal coordinates analysis
+## Principal coordinates analysis
 
 We would like to address the differences between nose and nasopharynx.
 We’re also more interested in genera than ASVs. A PCA might offer
 insight:
 
 ``` r
-urt_sg<-urt%>%
-  filter_samples(method == "S")%>%
-  aggregate_taxa(rank='genus')
+urt_genus <- urt %>%
+  filter_samples(method == "S") %>%
+  aggregate_taxa(rank = "genus")
 
-tacoplot_ord_ly(urt_sg,location, samplenames = sample)
+tacoplot_ord_ly(urt_genus,location, samplenames = sample, dim = 3)
 ```
 [[/images/Tidytacos-quick-start_files/ord_plot_ly.svg]]
 
@@ -202,18 +206,18 @@ The `tacoplot_ord_ly` function will determine relative abundances of
 taxa in the samples, and will then use Bray-Curtis dissimilarities to
 ordinate samples in a 2-dimensional space based on their taxonomic
 composition. The plotly “\_ly” addition makes the plot interactive,
-which is really nice for exploratory work. It also works for other plot
+which is really nice for exploratory work. This also works for other plot
 functions.
 
-### Relation between community composition and variables
+## Relation between community composition and variables
 
 A logical next question is to what extent the niche (nose versus
 nasopharynx) determines the community composition variability. Let’s not
-forget that everyone has their unique microbiome and include participant
-in the model.
+forget that everyone has their unique microbiome and include the variable
+"participant" in the model.
 
 ``` r
-perform_adonis(urt_sg,c("participant","location"))
+perform_adonis(urt_genus, c("participant", "location"))
 ```
 
     ## Permutation test for adonis under reduced model
@@ -237,17 +241,15 @@ a really important contributor to community composition (R squared =
 0.65). Furthermore, there are consistent significant differences between
 the communities of nose and nasopharynx (R squared = 0.06).
 
-### Differential abundance analysis
+## Differential abundance analysis
 
 Next, we would like to know which of the 20 most abundant genera, are
 significantly more abundant in the nasopharynx compared to the nose.
 
 ``` r
-urt_sg<-add_codifab(urt_sg, location, max_taxa=40)
-
-urt_sg$taxon_pairs <- filter(urt_sg$taxon_pairs, wilcox_p<0.05)
-
-codifab_plot(urt_sg, NF_vs_N)
+urt_genus <- urt_genus %>% add_codifab(location, max_taxa = 40)
+urt_genus$taxon_pairs <- filter(urt_genus$taxon_pairs, wilcox_p < 0.05)
+tacoplot_codifab(urt_genus, NF_vs_N)
 ```
 
 [[/images/Tidytacos-quick-start_files/figure-gfm/unnamed-chunk-10-1.png]]
@@ -281,7 +283,7 @@ by De Boeck et al. It contains nose as well as nasopharynx samples. Most
 samples were taken using a swab method, but a minority was taking with
 the aspirate method.
 
-### Setting up
+## Setting up
 
 We need only two packages: tidytacos (of course) and the tidyverse set
 of packages.
@@ -291,7 +293,7 @@ library(tidyverse)
 library(tidytacos)
 ```
 
-### Making a stacked barplot of a subset of samples
+## Making a stacked barplot of a subset of samples
 
 We start by selecting the samples we are interesting in: only the ones
 from the nose, taken with the swab method.
@@ -352,7 +354,7 @@ There are more of such functions that add an extra variable to one of
 the tables; we will explore them further in other parts of this
 vignette.
 
-### Making a facet wrapped stacked barplot
+## Making a facet wrapped stacked barplot
 
 There are two interesting types of facet wrapped bar plots we can make:
 facets with fixed x-axis categories, and facets without fixed x-axis
@@ -413,7 +415,7 @@ tacoplot_stack(urt_s) +
 
 [[/images/Stacked-bar-plots_files/figure-gfm/unnamed-chunk-6-1.png]]
 
-### Plotting only a subset of taxa, without “Other taxa”
+## Plotting only a subset of taxa, without “Other taxa”
 
 To be able to do this, we need to do a number of things by hand that
 normally happen “under the hood” in the `tacoplot_stack()` function:
