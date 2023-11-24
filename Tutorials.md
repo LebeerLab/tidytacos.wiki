@@ -73,6 +73,19 @@ convert a phyloseq object to a tidytacos object using the `as_tidytacos`
 function. More options to import and convert your data can be found
 [here](https://github.com/LebeerLab/tidytacos/blob/dev/R/converters.R).
 
+A tidytacos object is read and stored as three sparse tables (counts-, taxa- and samples.csv). 
+To read in existing data from a folder called 'my_data' you would run:
+
+``` r
+taco <- read_tidytacos("/path/to/my_data")
+``` 
+
+To write your data to a folder called "my_data_filtered" you can run:
+
+``` r
+taco %>% write_tidytacos("/path/to/my_data_filtered")
+``` 
+
 However, our example dataset is available in the tidytacos package and
 doesn’t need to be imported or converted. It is called “urt” and we
 start by inspecting the samples table:
